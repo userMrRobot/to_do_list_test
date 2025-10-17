@@ -7,7 +7,9 @@
 1. **Клонируйте репозиторий**
    ```bash
         git clone https://github.com/userMrRobot/to_do_list_test.git
+        перейди в папку проекта если не в ней
         cd to_do_list_test
+   
 
 2. **Настройте окружение**
 
@@ -32,12 +34,18 @@
 4. **Установите зависимости и настройте приложение**
 
    ```bash
-        docker-compose exec app_mob_api composer install
-   
-        docker-compose exec app_mob_api php artisan key:generate
-        docker-compose exec app_mob_api php artisan migrate
-   
-        sudo chmod 775 -R storage/.
+        docker exec -it app_mob_api bash
+   входим в контейнер
+        composer install
+   устанавливаем зависимости самого проекта
+        php artisan key:generate
+   генерируем ключ проекта
+        php artisan migrate
+   создаем бд и миграции
+        exit
+   выходим из контейнера
+        sudo chmod 777 -R storage/.
+   даем все права на папку storage и все что в ней для коректной работы
 
 ## API Документация
 
