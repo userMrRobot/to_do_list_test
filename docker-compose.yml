@@ -1,0 +1,57 @@
+
+
+services:
+
+  nginx:
+    image: nginx:latest
+    volumes:
+      - ./:/var/www
+      - ./_docker/nginx/conf.d:/etc/nginx/conf.d
+    ports:
+      - "8022:80"
+    depends_on:
+      - app
+    container_name: nginx_mob_api
+
+  app:
+    build:
+      context: .
+      dockerfile: _docker/app/Dockerfile
+    volumes:
+      - ./:/var/www
+    container_name: app_mob_api
+
+  mysql:
+    image: mysql:8.0
+    restart: always
+    volumes:
+      - ./tmp/db:/var/lib/mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+
+
+    ports:
+      - "8023:3306"
+
+    command: mysqld --character-set-server=utf8 --collation-server=utf8_unicode_ci
+
+    container_name: db_mob_api
+
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_mob_api
+    ports:
+      - "8024:80"
+    environment:
+      PMA_HOST: mysql
+      TZ: Europe/Moscow
+    depends_on:
+      - mysql
+
+
+
+
+
+
